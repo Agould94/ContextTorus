@@ -1,0 +1,27 @@
+# ContextTorus — Netlify deploy config
+# Static Vite build from frontend/, embeddable on alexandergould.dev.
+
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+# SPA fallback: /demo (and any future route) serves the app
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Allow the portfolio site (and the app itself) to frame us.
+# Netlify sends no X-Frame-Options by default and nothing in this stack adds
+# one — this CSP is the governing framing policy.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors 'self' https://alexandergould.dev https://www.alexandergould.dev"
+
+# The portfolio reads version.json cross-origin to show deploy freshness
+[[headers]]
+  for = "/version.json"
+  [headers.values]
+    Access-Control-Allow-Origin = "https://alexandergould.dev"

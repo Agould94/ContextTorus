@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ContextTorus — The Toroidal Mind</title>
+    <meta name="description" content="An agentic graph you can watch think: flash queries propagating across a toroidal knowledge network, live in your browser." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Non-blocking font load: render proceeds on system fonts if the network is unavailable (desktop/offline) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <script>
+      // Startup diagnostics: paint any boot failure on screen instead of a silent black window.
+      (function () {
+        function overlay(msg) {
+          var d = document.createElement('pre');
+          d.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#2a0a0a;color:#ffb4b4;padding:14px;font:12px/1.5 monospace;white-space:pre-wrap;margin:0;border-bottom:1px solid #663';
+          d.textContent = 'ContextTorus failed to start:\n' + msg;
+          (document.body || document.documentElement).appendChild(d);
+        }
+        window.addEventListener('error', function (e) {
+          overlay((e.message || String(e)) + (e.filename ? '\n' + e.filename + ':' + e.lineno : ''));
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          overlay('Unhandled promise rejection: ' + (e.reason && (e.reason.stack || e.reason.message) || String(e.reason)));
+        });
+      })();
+    </script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html, body, #root {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #050508;
+        color: #e0e0e0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

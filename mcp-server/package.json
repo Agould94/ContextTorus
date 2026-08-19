@@ -1,0 +1,21 @@
+{
+  "name": "contexttorus-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP server exposing a ContextTorus mind — any MCP client can mount it as memory",
+  "scripts": {
+    "start": "tsx server.ts",
+    "start:http": "tsx server.ts --http 8000"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "better-sqlite3": "^13.0.3",
+    "node-notifier": "^10.0.1",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.2.0"
+  }
+}
